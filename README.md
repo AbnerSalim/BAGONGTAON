@@ -40,3 +40,5 @@ The countdown targets **January 1, 2027 at midnight, Philippine time (UTC+8)**. 
 
 ## Privacy
 Use only photos you have permission to share. If the repository is public, the website's photos and audio files may be publicly accessible.
+
+Happy New Year 2027 ❤️
