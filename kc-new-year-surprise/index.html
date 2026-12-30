@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171323">
+  <meta name="description" content="A little New Year surprise made with love for KC.">
+  <title>For KC, With Love &#9825;</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-one"></div>
+  <div class="ambient-glow glow-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="For KC">for kc <span>&#9825;</span></a>
+    <div class="music-controls">
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-describedby="musicStatus"><span class="music-dot"></span><span id="musicLabel">Play lofi music</span></button>
+      <button class="sfx-toggle" id="fireworksSoundToggle" type="button" aria-pressed="true">Firework sounds: on</button>
+      <label class="volume-control" for="musicVolume">Volume <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Music volume"></label>
+      <span class="music-status" id="musicStatus" role="status">Checking lofi instrumental...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen hero active" id="welcome">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE NEW YEAR SURPRISE <span class="eyebrow-line"></span></div>
+      <p class="script">made just for you</p>
+      <h1>Happy New Year,<br><em>my Bhe.</em></h1>
+      <p class="hero-copy">KC, I made a little something to remind you how special you are to me.</p>
+      <div class="countdown-wrap">
+        <p class="countdown-label" id="countdownLabel">COUNTING DOWN TO A NEW CHAPTER</p>
+        <div class="countdown" aria-live="off">
+          <div><strong id="days">00</strong><span>days</span></div>
+          <b>:</b>
+          <div><strong id="hours">00</strong><span>hours</span></div>
+          <b>:</b>
+          <div><strong id="minutes">00</strong><span>minutes</span></div>
+          <b>:</b>
+          <div><strong id="seconds">00</strong><span>seconds</span></div>
+        </div>
+      </div>
+      <button class="primary-btn" id="openSurprise" type="button">Open your surprise <span>&#9825;</span></button>
+      <p class="tiny-note">Turn on the music for the full experience</p>
+      <div class="scroll-cue">SCROLL A LITTLE <span>&darr;</span></div>
+    </section>
+
+    <section class="screen letter-section" id="letter">
+      <div class="letter-intro">
+      <div class="section-kicker">A NOTE FROM MY HEART</div>
+      <div class="letter-heading">
+      <div class="envelope-scene">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-paper">
+            <span class="paper-heart">&#9825;</span>
+            <p>To my favorite person,</p>
+            <h2>Dear Bhe,</h2>
+            <span class="paper-line"></span>
+            <span class="paper-line short"></span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">K</div>
+        </div>
+      </div>
+      <h2 class="section-title">A letter for <em>you.</em></h2>
+      </div>
+      <p class="section-subtitle">Bawat salita, galing sa puso ko para sa&#8217;yo.</p>
+      </div>
+
+      <div class="letter-layout">
+        <div class="memory-frame">
+          <div class="photo-stage">
+            <img id="letterPhoto" src="assets/images/photo1.jpg" alt="A memory of us" onerror="this.style.display='none';document.getElementById('photoPlaceholder').style.display='grid'">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <span>&#9825;</span><strong>Our memory goes here</strong><small>Add your photo as photo1.jpg</small>
+            </div>
+          </div>
+          <p class="photo-caption" id="photoCaption">A little moment, a lovely memory.</p>
+          <div class="photo-count" id="photoCount">01 / 05</div>
+        </div>
+
+        <div class="letter-side">
+        <article class="letter-card">
+          <div class="letter-card-top"><span>31 &middot; 12 &middot; 2026</span><span>&#9825;</span></div>
+          <div class="letter-text" id="letterText" aria-live="polite"></div>
+          <div class="letter-controls">
+            <button class="secondary-btn" id="readLetter" type="button">Play letter</button>
+            <button class="icon-btn" id="pauseNarration" type="button" aria-label="Pause narration" title="Pause narration" disabled>Pause</button>
+            <button class="secondary-btn" id="resumeNarration" type="button" disabled>Resume</button>
+            <button class="icon-btn" id="restartNarration" type="button" aria-label="Restart narration" title="Restart narration">Restart</button>
+          </div>
+          <p class="voice-note" id="voiceStatus">Narration uses the voice available in your browser.</p>
+        </article>
+        <button class="text-btn letter-continue" id="toMemories" type="button">Continue to our memories <span>&rarr;</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen memories-section" id="memories">
+      <div class="gallery">
+        <div class="gallery-photo main-photo">
+          <img id="galleryPhoto" src="assets/images/photo1.jpg" alt="A favorite photo of us" onerror="this.style.display='none';document.getElementById('galleryPlaceholder').style.display='grid'">
+          <div class="photo-placeholder" id="galleryPlaceholder"><span>&#9825;</span><strong>Your photos will live here</strong><small>Add photo1.jpg to photo5.jpg</small></div>
+          <span class="photo-sticker">my favorite people &#9825;</span>
+        </div>
+        <div class="gallery-caption">
+          <div class="section-kicker">LITTLE THINGS, BIG MEANING</div>
+          <h2 class="section-title">Our little <em>memories.</em></h2>
+          <p class="section-subtitle">I hope we get to make many more of these.</p>
+          <span class="gallery-index" id="galleryIndex">01 &mdash; 05</span>
+          <p class="gallery-memory-title" id="galleryCaption">A little moment, a lovely memory.</p>
+          <p class="gallery-note">More little adventures, please. &#9825;</p>
+          <div class="gallery-controls">
+            <button class="round-btn" id="previousPhoto" type="button" aria-label="Previous photo">&larr;</button>
+            <button class="round-btn" id="nextPhoto" type="button" aria-label="Next photo">&rarr;</button>
+          </div>
+          <div class="progress-track"><span id="galleryProgress"></span></div>
+          <small>Photos change automatically. You can also use the arrows.</small>
+          <button class="text-btn memories-continue" id="toFinale" type="button">One last thing... <span>&rarr;</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen finale-section" id="finale">
+      <div class="finale-stars">&#10022; &middot; &#10023; &middot; &#10022;</div>
+      <p class="script">my promise to you</p>
+      <h2>I'll keep<br><em>choosing you.</em></h2>
+      <p class="finale-copy">More Sundays together. More random laughs. More memories. More reasons to grow and keep choosing each other.</p>
+      <div class="finale-heart">&#9825;</div>
+      <p class="finale-signoff">Happy New Year 2027, KC.</p>
+      <p class="finale-small">I love you, Bhe. Always. &#9825;</p>
+      <button class="primary-btn replay-btn" id="replay" type="button">Experience it again &rarr;</button>
+    </section>
+  </main>
+
+  <footer><span>made with love</span> <b>&#9825;</b> <span>for KC</span></footer>
+
+  <audio id="backgroundMusic" src="assets/music/lofi.mp3" loop preload="none"></audio>
+  <script src="js/countdown.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/narration.js"></script>
+  <script src="js/slideshow.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
